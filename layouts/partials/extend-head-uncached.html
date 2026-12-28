@@ -1,0 +1,17 @@
+{{/* Page-scoped CSS: only load what the current page needs. */}}
+{{ $pageCss := "" }}
+{{ if .IsHome }}
+  {{ $pageCss = "css/pages/home.css" }}
+{{ else if and (eq .Type "posts") .IsPage }}
+  {{ $pageCss = "css/pages/article.css" }}
+{{ else if eq .Layout "memos" }}
+  {{ $pageCss = "css/memos.css" }}
+{{ else if eq .Layout "gallery" }}
+  {{ $pageCss = "css/gallery.css" }}
+{{ end }}
+{{ with $pageCss }}
+  {{ with resources.Get . }}
+    {{ $bundle := . | resources.Minify | resources.Fingerprint "sha512" }}
+    <link rel="stylesheet" type="text/css" href="{{ $bundle.RelPermalink }}" integrity="{{ $bundle.Data.Integrity }}" />
+  {{ end }}
+{{ end }}

@@ -1,0 +1,25 @@
+{{ define "main" }}
+<div class="w-full flex justify-center">
+  <section class="editorial-list editorial-404 w-full">
+    <header class="editorial-list__header">
+      <h1 class="editorial-list__title">{{ i18n "error.404_heading" | default "页面走失了" }}</h1>
+      <span class="editorial-list__count">404</span>
+    </header>
+
+    <div class="editorial-404__body prose">
+      <p>{{ i18n "error.404_guidance" | default "你访问的页面可能已被移动、改名，或从未存在。可以回到首页，或从文章目录继续阅读。" }}</p>
+    </div>
+
+    <nav class="editorial-404__links" aria-label="{{ i18n "error.404_links" | default "返回导航" }}">
+      <a class="editorial-prevnext__link" href="{{ "/" | relLangURL }}">
+        <span class="editorial-prevnext__label">&larr; {{ i18n "error.back_home" | default "返回首页" }}</span>
+        <span class="editorial-prevnext__title">{{ site.Title }}</span>
+      </a>
+      <a class="editorial-prevnext__link editorial-prevnext__link--next" href="{{ "/posts/" | relLangURL }}">
+        <span class="editorial-prevnext__label">{{ i18n "error.back_posts" | default "文章目录" }} &rarr;</span>
+        <span class="editorial-prevnext__title">{{ i18n "list.posts" | default "文章" }}</span>
+      </a>
+    </nav>
+  </section>
+</div>
+{{ end }}

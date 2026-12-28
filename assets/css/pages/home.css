@@ -1,5 +1,5 @@
 /* ==============================================================================
-   Editorial Homepage Design System (松烟绿 tokens, magazine composition)
+   Homepage — magazine cover + editorial strip (migrated from homepage-editorial.css)
    ============================================================================== */
 
 .homepage-body {
@@ -8,18 +8,16 @@
   padding: 0;
   color: var(--ink-1);
   background-color: var(--surface-page);
-  background-image: none !important;
+  background-image: none;
   font-family: var(--font-text), var(--font-serif-zh);
   overflow-x: hidden;
 }
 
-/* 主容器 */
 .homepage-shell {
   min-height: 100vh;
   background-color: var(--surface-page);
 }
 
-/* 首屏：桌面端左右分栏 */
 .homepage-hero {
   min-height: 100vh;
   display: grid;
@@ -27,7 +25,6 @@
   background-color: var(--surface-page);
 }
 
-/* 左侧：视觉画廊展示区 */
 .homepage-visual {
   position: relative;
   min-height: 100vh;
@@ -73,7 +70,6 @@
   transform: scale(1.015);
 }
 
-/* 右侧：内容与导航面板 */
 .homepage-panel {
   min-width: 0;
   min-height: 100vh;
@@ -83,11 +79,10 @@
   padding: clamp(2rem, 4vw, 4rem) clamp(2.5rem, 5vw, 5.5rem);
   border-left: 1px solid var(--border);
   background-color: var(--surface-page);
-  background-image: none !important;
+  background-image: none;
   position: relative;
 }
 
-/* 顶部导航 */
 .homepage-nav {
   display: flex;
   flex-wrap: wrap;
@@ -164,7 +159,6 @@
   fill: currentColor;
 }
 
-/* 中部核心文案 */
 .homepage-copy {
   margin: auto 0;
   padding: 2rem 0;
@@ -218,7 +212,6 @@
   margin-bottom: 0;
 }
 
-/* 进入阅读 CTA */
 .homepage-action-link {
   margin: 2.4rem 0 0;
 }
@@ -262,7 +255,6 @@
   transform: translateX(4px);
 }
 
-/* 底部 Footer */
 .homepage-footer {
   display: flex;
   align-items: center;
@@ -291,9 +283,7 @@
   color: var(--ink-1);
 }
 
-/* ==============================================================================
-   首屏下方：精选随笔 / 近期更新 / 跨站栏线入口
-   ============================================================================== */
+/* Below-the-fold editorial strip */
 .homepage-editorial-strip {
   max-width: 1180px;
   margin: 0 auto;
@@ -422,9 +412,6 @@
   color: var(--accent);
 }
 
-/* ================= 响应式断点适配 ================= */
-
-/* 中等尺寸屏幕 / 平板横屏 (860px ~ 1100px) */
 @media (min-width: 861px) and (max-width: 1100px) {
   .homepage-hero {
     grid-template-columns: 1fr 1fr;
@@ -437,7 +424,6 @@
   }
 }
 
-/* 平板竖屏与手机移动端 (< 860px) */
 @media (max-width: 860px) {
   .homepage-hero {
     display: flex;
@@ -459,7 +445,7 @@
     background-color: transparent;
   }
 
-  /* 保护莫奈竖版构图：完整显示 1452x1800，不横向裁切 */
+  /* Preserve the 1452x1800 portrait composition, no horizontal crop */
   .homepage-visual-wrapper {
     aspect-ratio: 1452 / 1800;
     max-height: 66vh;
@@ -537,7 +523,6 @@
   }
 }
 
-/* 超小屏适配 (< 420px) */
 @media (max-width: 420px) {
   .homepage-panel {
     padding: 1.2rem 1rem 2rem;

@@ -25,10 +25,6 @@
         <div class="editorial-article__meta print:hidden">
           {{ partial "article-meta/basic.html" (dict "context" . "scope" "single") }}
         </div>
-
-        {{ if not (.Params.showAuthorBottom | default (site.Params.article.showAuthorBottom | default false)) }}
-          {{ template "SingleAuthor" . }}
-        {{ end }}
       </header>
 
       {{/* Body */}}
@@ -41,15 +37,11 @@
         <div class="editorial-article__main">
           {{ partial "series/series.html" . }}
 
-          <div class="article-content heti heti--classic editorial-article__content" id="article-content">
+          <div class="article-content editorial-article__content" id="article-content">
             {{ .Content }}
           </div>
 
           {{ template "ArticleFooter" . }}
-
-          {{ if .Params.showAuthorBottom | default (site.Params.article.showAuthorBottom | default false) }}
-            {{ template "SingleAuthor" . }}
-          {{ end }}
         </div>
 
         {{ if $showToc }}
@@ -62,25 +54,6 @@
       </section>
     </article>
   </div>
-{{ end }}
-
-{{ define "SingleAuthor" }}
-  {{ with .Params.author }}
-    {{ $author := index site.Data.authors . }}
-    {{ if $author }}
-      <div class="mb-10 flex items-center gap-3">
-        {{ if $author.image }}
-          <img src="{{ $author.image | relURL }}" alt="{{ $author.name }}" class="w-14 h-14 rounded-full object-cover" />
-        {{ end }}
-        <div>
-          <h3 class="text-base font-medium text-neutral-800 dark:text-neutral-200">{{ $author.name }}</h3>
-          {{ with $author.bio }}
-            <p class="text-sm text-neutral-600 dark:text-neutral-400">{{ . }}</p>
-          {{ end }}
-        </div>
-      </div>
-    {{ end }}
-  {{ end }}
 {{ end }}
 
 {{ define "ArticleFooter" }}
@@ -98,20 +71,20 @@
       </div>
     {{ end }}
 
-    {{ if or .Params.showPrevNext | default (site.Params.article.showPrevNext | default false) }}
-      <nav class="flex flex-row gap-6 justify-between bg-transparent!">
+    {{ if .Params.showPrevNext | default site.Params.article.showPrevNext | default false }}
+      <nav class="editorial-prevnext" aria-label="{{ i18n "article.prev_next_nav" | default "文章导航" }}">
         {{ if .PrevInSection }}
-          <a class="flex flex-row items-center gap-2 text-sm" href="{{ .PrevInSection.RelPermalink }}">
-            <span aria-hidden="true">←</span>
-            <span>{{ .PrevInSection.Title }}</span>
+          <a class="editorial-prevnext__link editorial-prevnext__link--prev" href="{{ .PrevInSection.RelPermalink }}">
+            <span class="editorial-prevnext__label">&larr; {{ i18n "article.prev_post" | default "上一篇" }}</span>
+            <span class="editorial-prevnext__title">{{ .PrevInSection.Title }}</span>
           </a>
         {{ else }}
           <span></span>
         {{ end }}
         {{ if .NextInSection }}
-          <a class="flex flex-row items-center gap-2 text-sm text-right" href="{{ .NextInSection.RelPermalink }}">
-            <span>{{ .NextInSection.Title }}</span>
-            <span aria-hidden="true">→</span>
+          <a class="editorial-prevnext__link editorial-prevnext__link--next" href="{{ .NextInSection.RelPermalink }}">
+            <span class="editorial-prevnext__label">{{ i18n "article.next_post" | default "下一篇" }} &rarr;</span>
+            <span class="editorial-prevnext__title">{{ .NextInSection.Title }}</span>
           </a>
         {{ end }}
       </nav>

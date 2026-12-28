@@ -1,5 +1,5 @@
-/* Component-only styles (Details, APlayer, Douban/NeoDB cards, and Friends cards).
-   Global typography and layout live in editorial.css. */
+/* Component-only styles (Details, APlayer, Douban/NeoDB cards, Friends cards).
+   Global typography lives in typography.css; layout in layout.css. */
 
 /* Details / collapsible content */
 details[open] > summary svg { transform: rotate(180deg); }
@@ -14,7 +14,7 @@ details code { padding: 0; }
 .aplayer,
 .aplayer .aplayer-lrc,
 .aplayer .aplayer-list li {
-  font-family: 'Commissioner', 'FangZhengShuSong', sans-serif !important;
+  font-family: var(--font-text), var(--font-serif-zh);
 }
 
 @media (max-width: 768px) {
@@ -24,9 +24,9 @@ details code { padding: 0; }
 /* Douban / NeoDB content card shortcode */
 .db-card {
   margin: 2rem 0;
-  border: 1px solid var(--editorial-line);
+  border: 1px solid var(--border);
   border-radius: 10px;
-  background: var(--editorial-surface);
+  background: var(--surface-raised);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -46,26 +46,26 @@ details code { padding: 0; }
 
 .db-card-content { flex: 1 1 auto; min-width: 0; }
 .db-card-post { width: 96px; margin-right: 16px; display: flex; flex: 0 0 auto; }
-.db-card-post img { width: 100%; border-radius: 6px; margin: 0 !important; }
+.db-card-post img { width: 100%; border-radius: 6px; margin: 0; box-shadow: none; }
 .db-card-title { margin-bottom: 5px; font-size: 1.08rem; font-weight: 600; }
-.db-card-title a { text-decoration: none !important; background-image: none !important; }
+.db-card-title a { text-decoration: none; background-image: none; }
 .db-card-abstract,
-.db-card-comment { font-size: 0.88rem; color: var(--editorial-muted); overflow: auto; max-height: 7rem; margin-top: 8px; }
+.db-card-comment { font-size: 0.88rem; color: var(--ink-2); overflow: auto; max-height: 7rem; margin-top: 8px; }
 .db-card-cate {
   position: absolute;
   top: 12px;
   right: 14px;
-  color: var(--editorial-accent);
-  background: var(--editorial-quote-bg);
+  color: var(--accent);
+  background: var(--highlight);
   padding: 2px 8px;
   border-radius: 4px;
   font-size: 0.75rem;
   font-family: ui-monospace, SFMono-Regular, monospace;
 }
-.rating_nums { font-size: 0.85rem; color: var(--editorial-muted); margin-left: 4px; }
+.rating_nums { font-size: 0.85rem; color: var(--ink-2); margin-left: 4px; }
 
 /* ==============================================================================
-   Friends Link Cards (Inspired by nanako.icu/friends/)
+   Friends Link Cards
    ============================================================================== */
 .friends-grid {
   display: grid;
@@ -78,15 +78,16 @@ details code { padding: 0; }
 .prose a.friend-link,
 a.friend-link {
   display: block;
-  text-decoration: none !important;
-  color: inherit !important;
-  background-image: none !important;
+  text-decoration: none;
+  color: inherit;
+  background-image: none;
+  padding: 0;
 }
 
 .article-content a.friend-link:hover,
 .prose a.friend-link:hover,
 a.friend-link:hover {
-  background-image: none !important;
+  background-image: none;
 }
 
 .friend-link-div {
@@ -95,8 +96,8 @@ a.friend-link:hover {
   gap: 1rem;
   padding: 1rem 1.2rem;
   height: 100%;
-  background-color: var(--editorial-surface);
-  border: 1px solid var(--editorial-line);
+  background-color: var(--surface-raised);
+  border: 1px solid var(--border);
   border-radius: 12px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.025);
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
@@ -110,7 +111,7 @@ a.friend-link:hover {
 
 a.friend-link:hover .friend-link-div {
   transform: translateY(-3px);
-  border-color: var(--editorial-accent);
+  border-color: var(--accent);
   box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.08);
 }
 
@@ -124,17 +125,18 @@ a.friend-link:hover .friend-link-div {
   height: 56px;
   border-radius: 50%;
   overflow: hidden;
-  border: 1px solid var(--editorial-line);
-  background-color: var(--editorial-paper);
+  border: 1px solid var(--border);
+  background-color: var(--surface-page);
 }
 
-.friend-avatar {
-  width: 100% !important;
-  height: 100% !important;
-  margin: 0 !important;
-  border-radius: 50% !important;
-  box-shadow: none !important;
-  border: none !important;
+.article-content a.friend-link .friend-avatar,
+a.friend-link .friend-avatar {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 50%;
+  box-shadow: none;
+  border: none;
   object-fit: cover;
   transition: transform 0.35s ease;
 }
@@ -153,7 +155,7 @@ a.friend-link:hover .friend-avatar {
   font-style: normal;
   font-size: 1.02rem;
   font-weight: 600;
-  color: var(--editorial-ink);
+  color: var(--ink-1);
   margin-bottom: 0.22rem;
   white-space: nowrap;
   overflow: hidden;
@@ -162,37 +164,42 @@ a.friend-link:hover .friend-avatar {
 }
 
 a.friend-link:hover .friend-name {
-  color: var(--editorial-accent);
+  color: var(--accent);
 }
 
-.friend-bio {
-  margin: 0 !important;
+.article-content a.friend-link .friend-bio,
+a.friend-link .friend-bio {
+  margin: 0;
   font-size: 0.84rem;
-  line-height: 1.48 !important;
-  color: var(--editorial-muted);
+  line-height: 1.48;
+  color: var(--ink-2);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  text-align: start !important;
+  text-align: start;
 }
 
 .friends-apply-box {
   margin-top: 2.5rem;
   padding: 1.4rem 1.6rem;
-  background-color: var(--editorial-surface);
-  border: 1px dashed var(--editorial-line);
+  background-color: var(--surface-raised);
+  border: 1px dashed var(--border);
   border-radius: 12px;
 }
 
-.friends-apply-box h3 {
-  margin-top: 0 !important;
-  margin-bottom: 0.6rem !important;
+.article-content .friends-apply-box h3 {
+  margin-top: 0;
+  margin-bottom: 0.6rem;
   font-size: 1.15rem;
 }
 
-.friends-apply-box p {
-  margin-bottom: 0.8rem !important;
+.article-content .friends-apply-box p {
+  margin-bottom: 0.8rem;
   font-size: 0.94rem;
-  color: var(--editorial-muted);
+  color: var(--ink-2);
+}
+
+.article-content .friends-apply-box pre {
+  margin: 0;
 }

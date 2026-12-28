@@ -1,0 +1,254 @@
+/* ==============================================================================
+   Typography — .prose system (Chinese-friendly reading, no heti conflicts)
+   ============================================================================== */
+
+.prose {
+  color: var(--ink-1);
+  font-size: 1.05rem;
+  line-height: 1.85;
+}
+
+.prose p,
+.article-content p {
+  margin-top: 0;
+  margin-bottom: 1.45rem;
+  line-height: 1.88;
+}
+
+.prose h1, .prose h2, .prose h3,
+.prose h4, .prose h5, .prose h6 {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.prose h2 {
+  font-size: 1.5rem;
+  margin-top: 2.8rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.prose h3 {
+  font-size: 1.22rem;
+  margin-top: 2.1rem;
+  margin-bottom: 0.8rem;
+}
+
+.prose h4 {
+  font-size: 1.08rem;
+  margin-top: 1.6rem;
+  margin-bottom: 0.6rem;
+}
+
+/* Clean dark-ink emphasis; no marker highlight, no blockquote tint */
+.prose strong,
+.prose b,
+.article-content strong,
+.article-content b {
+  color: var(--ink-1);
+  font-weight: 650;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+}
+
+.prose blockquote strong,
+.prose blockquote b {
+  color: var(--ink-1);
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+
+/* Chinese italics normalized to emphasis */
+.prose em,
+.prose i,
+.article-content em,
+.article-content i {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--ink-1);
+}
+
+/* Body links: restrained highlighter underline */
+.prose a:not(.friend-link),
+.article-content a:not(.friend-link) {
+  color: var(--ink-1);
+  text-decoration: none;
+  border-bottom: none;
+  background-image: linear-gradient(to top, var(--editorial-accent-soft) 32%, transparent 32%);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  padding: 0 0.1rem;
+  border-radius: 2px;
+  transition: background-image 0.25s ease, color 0.2s ease;
+}
+
+.prose a:not(.friend-link):hover,
+.article-content a:not(.friend-link):hover {
+  color: var(--ink-1);
+  background-image: linear-gradient(to top, var(--editorial-accent-soft) 86%, transparent 86%);
+}
+
+/* Inline code & code blocks */
+.prose code,
+.article-content code {
+  background-color: var(--code-bg);
+  color: var(--ink-1);
+  padding: 0.16rem 0.4rem;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.875em;
+  border: 1px solid var(--border);
+}
+
+.prose pre,
+.article-content pre {
+  background-color: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.15rem 1.35rem;
+  overflow-x: auto;
+  margin: 1.6rem 0;
+  line-height: 1.65;
+}
+
+.prose pre code,
+.article-content pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 0.9em;
+  color: inherit;
+}
+
+/* Blockquote: pine-green rule + sunken paper */
+.prose blockquote,
+.article-content blockquote {
+  border-left: 3px solid var(--accent);
+  background-color: var(--surface-sunken);
+  padding: 0.95rem 1.35rem;
+  margin: 1.8rem 0;
+  border-radius: 0 8px 8px 0;
+  color: var(--ink-2);
+  font-size: 0.98rem;
+  line-height: 1.82;
+  font-style: normal;
+}
+
+.prose blockquote p:last-child,
+.article-content blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* Wide tables scroll horizontally instead of overflowing the page */
+.prose table,
+.article-content table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-collapse: collapse;
+  margin: 2rem 0;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  border-top: 2px solid var(--ink-1);
+  border-bottom: 2px solid var(--ink-1);
+}
+
+.prose table th,
+.prose table td {
+  white-space: nowrap;
+}
+
+.prose th,
+.article-content th {
+  font-weight: 600;
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink-1);
+}
+
+.prose td,
+.article-content td {
+  padding: 0.7rem 1rem;
+  border-bottom: 1px dashed var(--border);
+  color: var(--ink-2);
+}
+
+.prose tr:last-child td,
+.article-content tr:last-child td {
+  border-bottom: none;
+}
+
+/* Lists */
+.prose ul,
+.prose ol,
+.article-content ul,
+.article-content ol {
+  padding-left: 1.5rem;
+  margin-bottom: 1.4rem;
+}
+
+.prose li,
+.article-content li {
+  margin-bottom: 0.45rem;
+  line-height: 1.8;
+}
+
+/* Figures & captions */
+.prose figure,
+.article-content figure {
+  margin: 2rem 0;
+  text-align: center;
+}
+
+.prose figcaption,
+.article-content figcaption {
+  margin-top: 0.55rem;
+  font-family: var(--font-display), var(--font-serif-zh);
+  font-style: italic;
+  font-size: 0.84rem;
+  color: var(--ink-3);
+  text-align: center;
+}
+
+/* Footnotes */
+.prose .footnotes,
+.article-content .footnotes {
+  margin-top: 3rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.88rem;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+
+.prose .footnotes ol {
+  padding-left: 1.4rem;
+}
+
+.prose sup a.footnote-ref,
+.prose a.footnote-ref {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78em;
+  color: var(--accent);
+  background-image: none;
+  padding: 0 0.1rem;
+  text-decoration: none;
+}
+
+.prose a.footnote-backref {
+  color: var(--accent);
+  background-image: none;
+  text-decoration: none;
+  margin-left: 0.35rem;
+}
+
+.prose .footnotes li p {
+  margin-bottom: 0.6rem;
+}

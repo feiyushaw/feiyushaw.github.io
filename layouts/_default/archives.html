@@ -4,7 +4,7 @@
   <section class="editorial-list w-full">
     <header class="editorial-list__header">
       <h1 class="editorial-list__title">{{ .Title }}</h1>
-      <span class="editorial-list__count">{{ len $posts }} posts</span>
+      <span class="editorial-list__count">{{ i18n "archive.posts_count" (dict "Count" (len $posts)) }}</span>
     </header>
 
     {{ range ($posts.GroupByDate "2006") }}
@@ -25,7 +25,7 @@
                   {{ end }}
 
                   {{ with .Params.tags }}
-                    <div class="editorial-entry__topics" aria-label="Topics">
+                    <div class="editorial-entry__topics" aria-label="{{ i18n "list.topics" | default "主题" }}">
                       {{ range first 4 . }}
                         <a class="editorial-entry__topic" href="{{ (printf "/tags/%s" . | urlize) | relLangURL }}">#{{ . }}</a>
                       {{ end }}
@@ -35,7 +35,7 @@
 
                 <div class="editorial-entry__meta">
                   <time datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate.Format "2006-01-02" }}</time>
-                  <span>{{ .ReadingTime }} min</span>
+                  <span>{{ i18n "list.reading_time_short" (dict "Count" .ReadingTime) }}</span>
                 </div>
               </article>
             {{ end }}

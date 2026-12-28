@@ -68,8 +68,13 @@
     <link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
   {{ end }}
 
-  {{/* Site CSS bundle (fonts, tokens, editorial, homepage) */}}
+  {{/* Site CSS bundle (fonts, tokens, base, typography, layout, components) */}}
   {{ if templates.Exists "partials/extend-head.html" }}
     {{ partialCached "extend-head.html" .Site }}
+  {{ end }}
+
+  {{/* Page-scoped CSS (home) */}}
+  {{ if templates.Exists "partials/extend-head-uncached.html" }}
+    {{ partial "extend-head-uncached.html" . }}
   {{ end }}
 </head>

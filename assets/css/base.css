@@ -1,0 +1,67 @@
+/* ==============================================================================
+   Base layer — paper surface, grid texture, focus, selection, shared aliases
+   ============================================================================== */
+
+:root {
+  /* Legacy editorial aliases kept for memos.css / gallery.css compatibility */
+  --editorial-paper: var(--surface-page);
+  --editorial-surface: var(--surface-raised);
+  --editorial-ink: var(--ink-1);
+  --editorial-muted: var(--ink-2);
+  --editorial-faint: var(--ink-3);
+  --editorial-accent: var(--accent);
+  --editorial-accent-soft: color-mix(in srgb, var(--accent) 26%, transparent);
+  --editorial-highlight: var(--highlight);
+  --editorial-line: var(--border);
+  --editorial-code: var(--code-bg);
+  --editorial-quote-bg: var(--surface-sunken);
+  --editorial-grid: rgba(40, 45, 40, 0.022);
+}
+
+.dark {
+  --editorial-grid: rgba(255, 255, 255, 0.02);
+}
+
+body {
+  color: var(--ink-1);
+  background-color: var(--surface-page);
+  background-image:
+    linear-gradient(var(--editorial-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--editorial-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  font-family: var(--font-text), var(--font-serif-zh);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--ink-1);
+  font-family: var(--font-display), var(--font-serif-zh);
+  font-weight: 600;
+  text-wrap: balance;
+  letter-spacing: -0.018em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+::selection {
+  background-color: var(--highlight);
+  color: var(--ink-1);
+}
+
+html {
+  scrollbar-color: var(--border-strong) var(--surface-page);
+}
+
+/* Remove the theme's max-w-prose cap without !important */
+.max-w-prose {
+  max-width: none;
+}

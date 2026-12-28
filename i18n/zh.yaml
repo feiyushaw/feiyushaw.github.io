@@ -28,6 +28,9 @@ article:
   zen_mode_title:
     enable: "啟用阅读模式"
     disable: "停用阅读模式"
+  prev_next_nav: "文章导航"
+  prev_post: "上一篇"
+  next_post: "下一篇"
 
 a11y:
   title: "无障碍设定"
@@ -47,6 +50,11 @@ error:
   404_title: "找不到网页 :confused:"
   404_error: "404 错误"
   404_description: "您请求的页面似乎不存在。"
+  404_heading: "页面走失了"
+  404_guidance: "你访问的页面可能已被移动、改名，或从未存在。可以回到首页，或从文章目录继续阅读。"
+  404_links: "返回导航"
+  back_home: "返回首页"
+  back_posts: "文章目录"
 
 footer:
   dark_appearance: "切换为深色模式"
@@ -61,6 +69,7 @@ list:
   notes_count: "{{ .Count }} 篇笔记"
   posts_count: "{{ .Count }} 篇文章"
   reading_time_short: "{{ .Count }} 分钟"
+  topics: "主题"
 
 archive:
   title: "归档"
