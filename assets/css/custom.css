@@ -1,6 +1,47 @@
 /* ==============================================================================
    Blowfish Custom CSS Hook
-   Note: Full custom stylesheets (fonts, heti, components, editorial, homepage,
-   memos, gallery) are concatenated via Hugo Pipes in layouts/partials/extend-head.html
-   to avoid mid-file @import rules being ignored by browsers.
+   Loaded inside the theme's blocking main CSS bundle (before extend-head), so the
+   core semantic tokens below are available on first paint — zero FOUC.
+   Full token definitions and .dark overrides live in css/tokens.css (synced here).
    ============================================================================== */
+:root {
+  --page-bg: rgb(var(--color-neutral-50));        /* #F7F5EF */
+  --surface: #FEFDF9;
+  --text: rgb(var(--color-neutral-700));          /* #282D28 */
+  --muted: rgb(var(--color-neutral-500));         /* #62685E */
+  --accent: rgb(var(--color-primary-500));        /* #3F614E */
+  --border: rgb(var(--color-neutral-200));        /* #D4D0C5 */
+
+  --surface-page: var(--page-bg);
+  --surface-raised: var(--surface);
+  --surface-sunken: rgb(var(--color-neutral-100)); /* #EFECE3 */
+  --ink-1: var(--text);
+  --ink-2: var(--muted);
+  --ink-3: #5F6359;
+  --accent-strong: rgb(var(--color-primary-600)); /* #314C3D */
+  --seal: rgb(var(--color-secondary-500));        /* #8A4B3F */
+  --border-strong: #BEBAAE;
+  --code-bg: rgb(var(--color-neutral-100));       /* #EFECE3 */
+  --highlight: rgba(63, 97, 78, 0.14);
+}
+
+.dark {
+  --page-bg: rgb(var(--color-neutral-900));       /* #191D1B */
+  --surface: rgb(var(--color-neutral-800));       /* #232925 */
+  --text: #E8E5DB;
+  --muted: rgb(var(--color-neutral-300));         /* #AAB2A6 */
+  --accent: rgb(var(--color-primary-300));        /* #A7C4AB */
+  --border: #414942;
+
+  --surface-page: var(--page-bg);
+  --surface-raised: var(--surface);
+  --surface-sunken: #141814;
+  --ink-1: var(--text);
+  --ink-2: var(--muted);
+  --ink-3: #9AA196;
+  --accent-strong: #86A88D;
+  --seal: rgb(var(--color-secondary-300));        /* #D2A08E */
+  --border-strong: #55605A;
+  --code-bg: rgb(var(--color-neutral-800));       /* #232925 */
+  --highlight: rgba(167, 196, 171, 0.16);
+}

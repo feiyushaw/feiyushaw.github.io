@@ -1,31 +1,37 @@
 /* ==============================================================================
-   Editorial Homepage Design System (Refined Magazine & Art Gallery Composition)
+   Editorial Homepage Design System (松烟绿 tokens, magazine composition)
    ============================================================================== */
 
 .homepage-body {
   min-height: 100vh;
   margin: 0;
   padding: 0;
-  color: var(--editorial-ink);
-  background-color: var(--editorial-paper);
+  color: var(--ink-1);
+  background-color: var(--surface-page);
   background-image: none !important;
-  font-family: 'Commissioner', 'FangZhengShuSong', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-text), var(--font-serif-zh);
   overflow-x: hidden;
 }
 
-/* 主容器：桌面端左右分栏 */
+/* 主容器 */
 .homepage-shell {
+  min-height: 100vh;
+  background-color: var(--surface-page);
+}
+
+/* 首屏：桌面端左右分栏 */
+.homepage-hero {
   min-height: 100vh;
   display: grid;
   grid-template-columns: minmax(0, 1.12fr) minmax(400px, 0.88fr);
-  background-color: var(--editorial-paper);
+  background-color: var(--surface-page);
 }
 
 /* 左侧：视觉画廊展示区 */
 .homepage-visual {
   position: relative;
   min-height: 100vh;
-  background-color: var(--editorial-surface);
+  background-color: var(--surface-raised);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -41,10 +47,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
+  border-radius: 8px;
   overflow: hidden;
   box-shadow: 0 16px 45px rgba(0, 0, 0, 0.08), 0 2px 10px rgba(0, 0, 0, 0.04);
-  background-color: var(--editorial-surface);
+  background-color: var(--surface-sunken);
 }
 
 .dark .homepage-visual-wrapper {
@@ -59,7 +65,7 @@
   object-fit: contain;
   object-position: center;
   display: block;
-  border-radius: 6px;
+  border-radius: 4px;
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -75,11 +81,12 @@
   flex-direction: column;
   justify-content: space-between;
   padding: clamp(2rem, 4vw, 4rem) clamp(2.5rem, 5vw, 5.5rem);
-  border-left: 1px solid var(--editorial-line);
-  background-color: var(--editorial-paper);
+  border-left: 1px solid var(--border);
+  background-color: var(--surface-page);
   background-image: none !important;
   position: relative;
 }
+
 /* 顶部导航 */
 .homepage-nav {
   display: flex;
@@ -91,15 +98,14 @@
   letter-spacing: 0.06em;
   padding: 0;
   margin: 0;
-  background: transparent !important;
-  background-color: transparent !important;
-  box-shadow: none !important;
-  border: none !important;
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 
 .homepage-nav a {
-  color: var(--editorial-muted) !important;
-  text-decoration: none !important;
+  color: var(--ink-2);
+  text-decoration: none;
   font-weight: 500;
   position: relative;
   padding: 0.25rem 0;
@@ -113,11 +119,12 @@
   left: 0;
   width: 0;
   height: 1.5px;
-  background-color: var(--editorial-accent);
+  background-color: var(--accent);
   transition: width 0.25s ease;
 }
+
 .homepage-nav a:hover {
-  color: var(--editorial-ink) !important;
+  color: var(--ink-1);
 }
 
 .homepage-nav a:hover::after {
@@ -128,18 +135,18 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: transparent !important;
-  border: none !important;
+  background: transparent;
+  border: none;
   cursor: pointer;
   padding: 0.2rem;
   margin-left: 0.2rem;
-  color: var(--editorial-muted) !important;
+  color: var(--ink-2);
   transition: color 0.2s ease, transform 0.2s ease;
   line-height: 1;
 }
 
 .homepage-theme-toggle:hover {
-  color: var(--editorial-ink) !important;
+  color: var(--ink-1);
   transform: scale(1.1);
 }
 
@@ -169,7 +176,7 @@
   align-items: center;
   gap: 0.6rem;
   margin: 0 0 1.2rem;
-  color: var(--editorial-accent);
+  color: var(--accent);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.74rem;
   letter-spacing: 0.16em;
@@ -182,13 +189,13 @@
   display: inline-block;
   width: 18px;
   height: 1.5px;
-  background-color: var(--editorial-accent);
+  background-color: var(--accent);
 }
 
 .homepage-title {
   margin: 0;
-  color: var(--editorial-ink) !important;
-  font-family: 'FangZhengShuSong', 'HanaMinA', 'Fraunces', Georgia, serif;
+  color: var(--ink-1);
+  font-family: var(--font-display), var(--font-serif-zh);
   font-size: clamp(2.4rem, 3.6vw, 3.8rem);
   font-weight: 500;
   line-height: 1.15;
@@ -198,7 +205,7 @@
 
 .homepage-content {
   margin-top: 1.6rem;
-  color: var(--editorial-muted);
+  color: var(--ink-2);
   font-size: 1rem;
   line-height: 1.85;
 }
@@ -211,47 +218,47 @@
   margin-bottom: 0;
 }
 
-/* 进入阅读 CTA 按钮 */
-.homepage-content .homepage-action-link {
-  margin-top: 2.4rem;
+/* 进入阅读 CTA */
+.homepage-action-link {
+  margin: 2.4rem 0 0;
 }
 
-.homepage-content .homepage-action-link a {
+.homepage-action-link a {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
   padding: 0.8rem 1.6rem;
-  background-color: var(--editorial-ink);
-  color: var(--editorial-paper) !important;
-  border-radius: 6px;
-  text-decoration: none !important;
+  background-color: var(--accent);
+  color: var(--surface-page);
+  border-radius: 4px;
+  text-decoration: none;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.8rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   font-weight: 600;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, box-shadow 0.25s ease;
 }
 
-.homepage-content .homepage-action-link a:hover {
+.homepage-action-link a:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
-  background-color: var(--editorial-accent);
-  color: #ffffff !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  background-color: var(--accent-strong);
+  color: var(--surface-page);
 }
 
-.dark .homepage-content .homepage-action-link a:hover {
-  color: #1a1a18 !important;
+.dark .homepage-action-link a:hover {
+  color: var(--surface-page);
 }
 
-.homepage-content .homepage-action-link a::after {
+.homepage-action-link a::after {
   content: "→";
   font-size: 1.15em;
   transition: transform 0.2s ease;
 }
 
-.homepage-content .homepage-action-link a:hover::after {
+.homepage-action-link a:hover::after {
   transform: translateX(4px);
 }
 
@@ -260,7 +267,7 @@
   display: flex;
   align-items: center;
   gap: 0.8rem;
-  color: var(--editorial-faint);
+  color: var(--ink-3);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.7rem;
   letter-spacing: 0.06em;
@@ -270,25 +277,156 @@
 .homepage-footer__rule {
   flex: 1 1 auto;
   height: 1px;
-  background-color: var(--editorial-line);
+  background-color: var(--border);
 }
 
 .homepage-footer a {
   flex: 0 0 auto;
-  color: var(--editorial-muted) !important;
-  text-decoration: none !important;
+  color: var(--ink-2);
+  text-decoration: none;
   transition: color 0.18s ease;
 }
 
 .homepage-footer a:hover {
-  color: var(--editorial-ink) !important;
+  color: var(--ink-1);
+}
+
+/* ==============================================================================
+   首屏下方：精选随笔 / 近期更新 / 跨站栏线入口
+   ============================================================================== */
+.homepage-editorial-strip {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 clamp(1.5rem, 5vw, 4rem) 4rem;
+  display: grid;
+  gap: 2.8rem;
+  border-top: 1px solid var(--border);
+}
+
+.homepage-section {
+  padding-top: 2.4rem;
+}
+
+.homepage-section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  border-top: 1px solid var(--border-strong);
+  padding-top: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.homepage-section__title {
+  margin: 0;
+  color: var(--ink-1);
+  font-family: var(--font-display), var(--font-serif-zh);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.homepage-section__meta {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.homepage-index-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.homepage-index-item {
+  display: flex;
+  align-items: baseline;
+  gap: 1.1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.homepage-index-item__date {
+  flex: 0 0 auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.74rem;
+  color: var(--ink-3);
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
+.homepage-index-item__kind {
+  flex: 0 0 auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.homepage-index-item__title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.homepage-index-item__title a {
+  color: var(--ink-1);
+  text-decoration: none;
+  font-size: 1rem;
+  line-height: 1.5;
+  transition: color 0.18s ease;
+}
+
+.homepage-index-item__title a:hover {
+  color: var(--accent);
+}
+
+.homepage-index-item__excerpt {
+  margin: 0.25rem 0 0;
+  color: var(--ink-2);
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+
+.homepage-crosssite {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border);
+  text-decoration: none;
+  color: var(--ink-1);
+  font-family: var(--font-display), var(--font-serif-zh);
+  font-size: 1rem;
+  transition: color 0.18s ease;
+}
+
+.homepage-crosssite:hover {
+  color: var(--accent);
+}
+
+.homepage-crosssite__rule {
+  flex: 1 1 auto;
+  height: 1px;
+  background-color: var(--border);
+}
+
+.homepage-crosssite__arrow {
+  flex: 0 0 auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9rem;
+  color: var(--accent);
 }
 
 /* ================= 响应式断点适配 ================= */
 
 /* 中等尺寸屏幕 / 平板横屏 (860px ~ 1100px) */
 @media (min-width: 861px) and (max-width: 1100px) {
-  .homepage-shell {
+  .homepage-hero {
     grid-template-columns: 1fr 1fr;
   }
   .homepage-panel {
@@ -301,7 +439,7 @@
 
 /* 平板竖屏与手机移动端 (< 860px) */
 @media (max-width: 860px) {
-  .homepage-shell {
+  .homepage-hero {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
@@ -321,16 +459,25 @@
     background-color: transparent;
   }
 
+  /* 保护莫奈竖版构图：完整显示 1452x1800，不横向裁切 */
   .homepage-visual-wrapper {
-    max-height: 380px;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 1452 / 1800;
+    max-height: 66vh;
+    width: 100%;
+  }
+
+  .homepage-cover {
+    width: 100%;
+    height: 100%;
+    max-height: 66vh;
+    object-fit: contain;
   }
 
   .homepage-nav {
     justify-content: center;
     gap: 0.7rem 1.2rem;
     padding-bottom: 0.9rem;
-    border-bottom: 1px solid var(--editorial-line);
+    border-bottom: 1px solid var(--border);
   }
 
   .homepage-copy {
@@ -348,11 +495,11 @@
     line-height: 1.75;
   }
 
-  .homepage-content .homepage-action-link {
+  .homepage-action-link {
     margin-top: 1.6rem;
   }
 
-  .homepage-content .homepage-action-link a {
+  .homepage-action-link a {
     width: 100%;
     justify-content: center;
     padding: 0.8rem 1.4rem;
@@ -363,7 +510,7 @@
     flex-wrap: wrap;
     text-align: center;
     padding-top: 1.5rem;
-    border-top: 1px dashed var(--editorial-line);
+    border-top: 1px dashed var(--border);
   }
 
   .homepage-footer__rule {
@@ -373,6 +520,20 @@
   .homepage-footer a {
     width: 100%;
     margin-top: 0.3rem;
+  }
+
+  .homepage-editorial-strip {
+    padding: 0 1.4rem 3rem;
+    gap: 2rem;
+  }
+
+  .homepage-index-item {
+    flex-wrap: wrap;
+    gap: 0.35rem 0.8rem;
+  }
+
+  .homepage-index-item__title {
+    flex-basis: 100%;
   }
 }
 
@@ -385,8 +546,11 @@
     padding: 1rem 1rem 0;
   }
   .homepage-visual-wrapper {
-    max-height: 260px;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 1452 / 1800;
+    max-height: 66vh;
+  }
+  .homepage-cover {
+    max-height: 66vh;
   }
   .homepage-nav {
     font-size: 0.78rem;
@@ -394,5 +558,8 @@
   }
   .homepage-title {
     font-size: 1.85rem;
+  }
+  .homepage-editorial-strip {
+    padding: 0 1rem 2.5rem;
   }
 }

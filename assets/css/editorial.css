@@ -2,33 +2,24 @@
    Editorial / Research Notebook & nanako.icu Inspired Visual System
    ============================================================================== */
 
+/* Synced to the 松烟绿 semantic tokens (css/tokens.css) for Wave 1.
+   Full modular split (typography/layout/pages) is Wave 2. */
 :root {
-  --editorial-paper: #faf8f5;
-  --editorial-surface: #ffffff;
-  --editorial-ink: #2c2a29;
-  --editorial-muted: #6e6a66;
-  --editorial-faint: #9e9a95;
-  --editorial-accent: #b57c78;
-  --editorial-accent-soft: rgba(181, 124, 120, 0.26);
-  --editorial-highlight: rgba(181, 124, 120, 0.16);
-  --editorial-line: #ebe6df;
-  --editorial-code: #f4f1ec;
-  --editorial-quote-bg: rgba(181, 124, 120, 0.06);
-  --editorial-grid: rgba(44, 42, 41, 0.022);
+  --editorial-paper: var(--surface-page);
+  --editorial-surface: var(--surface-raised);
+  --editorial-ink: var(--ink-1);
+  --editorial-muted: var(--ink-2);
+  --editorial-faint: var(--ink-3);
+  --editorial-accent: var(--accent);
+  --editorial-accent-soft: color-mix(in srgb, var(--accent) 26%, transparent);
+  --editorial-highlight: var(--highlight);
+  --editorial-line: var(--border);
+  --editorial-code: var(--code-bg);
+  --editorial-quote-bg: color-mix(in srgb, var(--accent) 6%, transparent);
+  --editorial-grid: rgba(40, 45, 40, 0.022);
 }
 
 .dark {
-  --editorial-paper: #1e1d1b;
-  --editorial-surface: #262522;
-  --editorial-ink: #ebe7e0;
-  --editorial-muted: #a6a29a;
-  --editorial-faint: #78746d;
-  --editorial-accent: #d4a574;
-  --editorial-accent-soft: rgba(212, 165, 116, 0.28);
-  --editorial-highlight: rgba(212, 165, 116, 0.2);
-  --editorial-line: #383632;
-  --editorial-code: #292724;
-  --editorial-quote-bg: rgba(212, 165, 116, 0.08);
   --editorial-grid: rgba(255, 255, 255, 0.02);
 }
 
@@ -40,7 +31,7 @@ body {
     linear-gradient(var(--editorial-grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--editorial-grid) 1px, transparent 1px) !important;
   background-size: 24px 24px !important;
-  font-family: 'Commissioner', 'FangZhengShuSong', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-text), var(--font-serif-zh);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -65,7 +56,7 @@ footer {
 /* 标题层级体系 */
 h1, h2, h3, h4, h5, h6 {
   color: var(--editorial-ink) !important;
-  font-family: 'Fraunces', 'HanaMinA', 'FangZhengShuSong', Georgia, serif;
+  font-family: var(--font-display), var(--font-serif-zh);
   font-weight: 600;
   text-wrap: balance;
   letter-spacing: -0.018em;
@@ -314,7 +305,7 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 1.14rem;
   font-weight: 550;
   margin: 0 0 0.35rem;
-  font-family: 'Commissioner', 'FangZhengShuSong', sans-serif;
+  font-family: var(--font-text), var(--font-serif-zh);
 }
 
 .editorial-entry__title a {
@@ -462,7 +453,7 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--editorial-muted);
   text-align: center;
   margin-top: 0.55rem;
-  font-family: 'FangZhengShuSong', 'Commissioner', serif;
+  font-family: var(--font-serif-zh), var(--font-text);
 }
 
 /* 右侧悬浮文章目录 (Sticky Right Rail TOC like nanako.icu) */

@@ -1,0 +1,56 @@
+/* ==============================================================================
+   Editorial semantic tokens — Light / Dark (松烟绿)
+   Contrast (WCAG 2.1, verified against page / raised / sunken):
+     Light: ink-1 12.87/13.79/11.88, ink-2 5.26/5.64/4.86,
+            ink-3 5.64/6.04/5.20, accent 6.35/6.81/5.86, seal 6.10/6.53
+     Dark:  ink-1 13.51/11.77/14.23, ink-2 7.81/6.80/8.23,
+            ink-3 6.42/5.59/6.76, accent 9.03/7.86/9.51, seal 7.43/6.47
+   Constraints:
+     - --ink-3 is safe on all three surfaces (incl. sunken).
+     - Do NOT use #6B6F65 (4.35 on sunken) or #8F8D81 in dark.
+     - --border / --border-strong are stroke-only; focus rings use --accent.
+     - Both themes define the full set; .dark only overrides semantic vars.
+   ============================================================================== */
+:root {
+  /* Design-system tokens */
+  --page-bg: rgb(var(--color-neutral-50));        /* #F7F5EF */
+  --surface: #FEFDF9;
+  --text: rgb(var(--color-neutral-700));          /* #282D28 */
+  --muted: rgb(var(--color-neutral-500));         /* #62685E */
+  --accent: rgb(var(--color-primary-500));        /* #3F614E */
+  --border: rgb(var(--color-neutral-200));        /* #D4D0C5 */
+
+  /* Semantic extensions */
+  --surface-page: var(--page-bg);
+  --surface-raised: var(--surface);
+  --surface-sunken: rgb(var(--color-neutral-100)); /* #EFECE3 */
+  --ink-1: var(--text);
+  --ink-2: var(--muted);
+  --ink-3: #5F6359;
+  --accent-strong: rgb(var(--color-primary-600)); /* #314C3D */
+  --seal: rgb(var(--color-secondary-500));        /* #8A4B3F */
+  --border-strong: #BEBAAE;
+  --code-bg: rgb(var(--color-neutral-100));       /* #EFECE3 */
+  --highlight: rgba(63, 97, 78, 0.14);
+}
+
+.dark {
+  --page-bg: rgb(var(--color-neutral-900));       /* #191D1B */
+  --surface: rgb(var(--color-neutral-800));       /* #232925 */
+  --text: #E8E5DB;
+  --muted: rgb(var(--color-neutral-300));         /* #AAB2A6 */
+  --accent: rgb(var(--color-primary-300));        /* #A7C4AB */
+  --border: #414942;
+
+  --surface-page: var(--page-bg);
+  --surface-raised: var(--surface);
+  --surface-sunken: #141814;
+  --ink-1: var(--text);
+  --ink-2: var(--muted);
+  --ink-3: #9AA196;
+  --accent-strong: #86A88D;
+  --seal: rgb(var(--color-secondary-300));        /* #D2A08E */
+  --border-strong: #55605A;
+  --code-bg: rgb(var(--color-neutral-800));       /* #232925 */
+  --highlight: rgba(167, 196, 171, 0.16);
+}

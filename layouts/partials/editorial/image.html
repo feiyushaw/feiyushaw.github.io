@@ -1,0 +1,40 @@
+{{/* Responsive image pipeline (WebP + JPEG fallback, no AVIF).
+     Call: partial "editorial/image.html" (dict
+       "src" "img/homepage.jpg"
+       "alt" "..."
+       "sizes" "(max-width:860px) 100vw, 56vw"
+       "class" "homepage-cover"
+       "priority" true) */}}
+{{ $src := resources.Get .src }}
+{{ if $src }}
+  {{ $w := $src.Width }}
+  {{ $sizes := slice 480 768 1080 1452 }}
+  {{ $webp := slice }}
+  {{ $jpg := slice }}
+  {{ range $sizes }}
+    {{ if le . $w }}
+      {{ $webp = $webp | append (printf "%s %dw" ($src.Resize (printf "%dx webp q82" .)).RelPermalink .) }}
+      {{ $jpg = $jpg | append (printf "%s %dw" ($src.Resize (printf "%dx q80" .)).RelPermalink .) }}
+    {{ end }}
+  {{ end }}
+  {{ $fallback := $src }}
+  {{ if ge $w 1080 }}
+    {{ $fallback = $src.Resize "1080x q80" }}
+  {{ end }}
+  <picture>
+    {{ with $webp }}
+      <source type="image/webp" srcset="{{ delimit . ", " }}" sizes="{{ $.sizes }}">
+    {{ end }}
+    <img src="{{ $fallback.RelPermalink }}"
+         srcset="{{ delimit $jpg ", " }}"
+         sizes="{{ .sizes }}"
+         width="{{ $src.Width }}" height="{{ $src.Height }}"
+         alt="{{ .alt }}"
+         class="{{ .class }}"
+         loading="{{ if .priority }}eager{{ else }}lazy{{ end }}"
+         decoding="async"
+         {{ if .priority }}fetchpriority="high"{{ end }}>
+  </picture>
+{{ else }}
+  <img src="{{ .src | relURL }}" alt="{{ .alt }}" class="{{ .class }}" loading="{{ if .priority }}eager{{ else }}lazy{{ end }}" decoding="async" {{ if .priority }}fetchpriority="high"{{ end }}>
+{{ end }}

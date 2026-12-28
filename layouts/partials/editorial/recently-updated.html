@@ -1,0 +1,56 @@
+{{/* Recently updated: aggregate posts + memos + photos by date desc. */}}
+{{ $limit := .limit | default 5 }}
+{{ $items := slice }}
+
+{{ range where site.RegularPages "Section" "posts" }}
+  {{ $items = $items | append (dict "date" .Date "kind" "随笔" "title" .Title "url" .RelPermalink) }}
+{{ end }}
+
+{{ range site.Data.memos }}
+  {{ $raw := printf "%v" .date }}
+  {{ $t := now }}
+  {{ if findRE `^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$` $raw }}
+    {{ $t = time.AsTime $raw }}
+  {{ else if findRE `^\d{4}-\d{2}-\d{2}$` $raw }}
+    {{ $t = time.AsTime $raw }}
+  {{ end }}
+  {{ $title := .content | plainify | strings.TrimSpace | truncate 48 }}
+  {{ $id := .id | default "" }}
+  {{ $items = $items | append (dict "date" $t "kind" "微语" "title" $title "url" (printf "/memos/#%s" $id)) }}
+{{ end }}
+
+{{ range site.Data.photos }}
+  {{ $raw := printf "%v" .date }}
+  {{ $t := now }}
+  {{ if findRE `^\d{4}-\d{2}-\d{2}$` $raw }}
+    {{ $t = time.AsTime $raw }}
+  {{ else if findRE `^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$` $raw }}
+    {{ $t = time.AsTime $raw }}
+  {{ end }}
+  {{ $title := .title | default "摄影作品" }}
+  {{ $id := .id | default "" }}
+  {{ $items = $items | append (dict "date" $t "kind" "摄影" "title" $title "url" (printf "/gallery/#%s" $id)) }}
+{{ end }}
+
+{{ $items = sort $items "date" "desc" }}
+{{ $items = first $limit $items }}
+
+{{ with $items }}
+<section class="homepage-section homepage-section--recent" aria-labelledby="home-recently-updated">
+  <header class="homepage-section__head">
+    <h2 id="home-recently-updated" class="homepage-section__title">{{ i18n "home.recently_updated" | default "近期更新" }}</h2>
+    <span class="homepage-section__meta">{{ len . }} updates</span>
+  </header>
+  <ul class="homepage-index-list">
+    {{ range . }}
+      <li class="homepage-index-item">
+        <time class="homepage-index-item__date" datetime="{{ .date.Format "2006-01-02" }}">{{ .date.Format "2006-01-02" }}</time>
+        <span class="homepage-index-item__kind">{{ .kind }}</span>
+        <div class="homepage-index-item__title">
+          <a href="{{ .url }}">{{ .title }}</a>
+        </div>
+      </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}

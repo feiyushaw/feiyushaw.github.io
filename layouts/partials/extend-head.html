@@ -1,5 +1,6 @@
 {{ $cssFiles := slice
   "css/fonts.css"
+  "css/tokens.css"
   "css/heti.min.css"
   "css/components.css"
   "css/editorial.css"
@@ -15,6 +16,6 @@
   {{ end }}
 {{ end }}
 {{ if gt (len $resources) 0 }}
-  {{ $bundle := $resources | resources.Concat "css/editorial-system.bundle.css" | resources.Fingerprint "sha512" }}
+  {{ $bundle := $resources | resources.Concat "css/editorial-system.bundle.css" | resources.Minify | resources.Fingerprint "sha512" }}
   <link rel="stylesheet" type="text/css" href="{{ $bundle.RelPermalink }}" integrity="{{ $bundle.Data.Integrity }}" />
 {{ end }}

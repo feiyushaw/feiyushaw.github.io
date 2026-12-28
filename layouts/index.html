@@ -5,66 +5,85 @@
   class="scroll-smooth"
   data-default-appearance="{{ site.Params.defaultAppearance | default `light` }}"
   data-auto-appearance="{{ site.Params.autoSwitchAppearance | default `true` }}">
-  {{- partial "head.html" . -}}
+  {{- partial "head-home.html" . -}}
   {{- partialCached "init.html" . -}}
 
   <body class="homepage-body m-0 p-0">
     <main class="homepage-shell">
-      <section class="homepage-visual" aria-label="Homepage cover image">
-        <div class="homepage-visual-wrapper">
-          {{ with .Params.images }}
-            {{ range first 1 . }}
-              <img src="{{ . }}" alt="{{ $.Title }}" class="homepage-cover" />
-            {{ end }}
-          {{ else }}
-            <img src="/cover-no-frame.jpg" alt="{{ .Title }}" class="homepage-cover" />
-          {{ end }}
-        </div>
-      </section>
-
-      <section class="homepage-panel">
-        <nav class="homepage-nav" aria-label="Primary navigation">
-          <a href="{{ "posts/" | relLangURL }}">文章</a>
-          <a href="{{ "memos/" | relLangURL }}">微语</a>
-          <a href="{{ "archives/" | relLangURL }}">归档</a>
-          <a href="{{ "gallery/" | relLangURL }}">摄影</a>
-          <a href="{{ "friends/" | relLangURL }}">友链</a>
-          <a href="{{ "about/" | relLangURL }}">关于</a>
-          <button
-            id="appearance-switcher"
-            aria-label="Dark mode switcher"
-            type="button"
-            class="homepage-theme-toggle">
-            <span class="flex items-center justify-center dark:hidden">
-              {{ partial "icon.html" "moon" }}
-            </span>
-            <span class="items-center justify-center hidden dark:flex">
-              {{ partial "icon.html" "sun" }}
-            </span>
-          </button>
-        </nav>
-
-        <div class="homepage-copy">
-          {{ with .Params.subtitle }}
-            <p class="homepage-kicker">{{ . }}</p>
-          {{ end }}
-
-          {{ with .Params.title }}
-            <h1 class="homepage-title">{{ . }}</h1>
-          {{ end }}
-
-          <div class="homepage-content">
-            {{ .Content }}
+      <div class="homepage-hero">
+        <section class="homepage-visual" aria-label="Homepage cover image">
+          <div class="homepage-visual-wrapper">
+            {{ $cover := .Params.cover | default "img/homepage.jpg" }}
+            {{ partial "editorial/image.html" (dict
+              "src" $cover
+              "alt" .Title
+              "sizes" "(max-width: 860px) 100vw, 56vw"
+              "class" "homepage-cover"
+              "priority" true) }}
           </div>
-        </div>
+        </section>
 
-        <footer class="homepage-footer">
-          <span>&copy; {{ now.Format "2006" }}</span>
-          <span>{{ site.Title }}</span>
-          <span class="homepage-footer__rule" aria-hidden="true"></span>
-          <a href="{{ "posts/" | relLangURL }}">Notes index &rarr;</a>
-        </footer>
-      </section>
+        <section class="homepage-panel">
+          <nav class="homepage-nav" aria-label="Primary navigation">
+            {{ range .Site.Menus.main }}
+              <a href="{{ .URL }}">{{ .Name }}</a>
+            {{ end }}
+            <button
+              id="appearance-switcher"
+              aria-label="Dark mode switcher"
+              type="button"
+              class="homepage-theme-toggle">
+              <span class="flex items-center justify-center dark:hidden">
+                {{ partial "icon.html" "moon" }}
+              </span>
+              <span class="items-center justify-center hidden dark:flex">
+                {{ partial "icon.html" "sun" }}
+              </span>
+            </button>
+          </nav>
+
+          <div class="homepage-copy">
+            {{ with .Params.subtitle }}
+              <p class="homepage-kicker">{{ . }}</p>
+            {{ end }}
+
+            {{ with .Params.title }}
+              <h1 class="homepage-title">{{ . }}</h1>
+            {{ end }}
+
+            <div class="homepage-content">
+              {{ .Content }}
+            </div>
+
+            {{ with site.Params.editorial.homeCtaLabel }}
+              <p class="homepage-action-link">
+                <a href="{{ site.Params.editorial.homeCtaURL | default "/posts/" | relLangURL }}">{{ . }}</a>
+              </p>
+            {{ end }}
+          </div>
+
+          <footer class="homepage-footer">
+            <span>&copy; {{ now.Format "2006" }}</span>
+            <span>{{ site.Title }}</span>
+            <span class="homepage-footer__rule" aria-hidden="true"></span>
+            <a href="{{ "posts/" | relLangURL }}">Notes index &rarr;</a>
+          </footer>
+        </section>
+      </div>
+
+      <div class="homepage-editorial-strip">
+        {{ partial "editorial/selected-essays.html" (dict "limit" (site.Params.editorial.selectedEssaysCount | default 3)) }}
+        {{ partial "editorial/recently-updated.html" (dict "limit" (site.Params.editorial.recentlyUpdatedCount | default 5)) }}
+        {{ with site.Params.editorial.crossSite }}
+          {{ with .url }}
+            <a class="homepage-crosssite" href="{{ . }}" rel="noopener">
+              <span>{{ $.Site.Params.editorial.crossSite.label }}</span>
+              <span class="homepage-crosssite__rule" aria-hidden="true"></span>
+              <span class="homepage-crosssite__arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          {{ end }}
+        {{ end }}
+      </div>
     </main>
   </body>
 </html>

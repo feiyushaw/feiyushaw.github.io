@@ -1,0 +1,47 @@
+{{/* Selected essays: `featured: true` first, then gracefully backfilled with recent posts. */}}
+{{ $limit := .limit | default 3 }}
+{{ $posts := where site.RegularPages "Section" "posts" }}
+{{ $featured := where $posts "Params.featured" true }}
+{{ $picked := slice }}
+{{ $seen := dict }}
+{{ range $featured }}
+  {{ if lt (len $picked) $limit }}
+    {{ $picked = $picked | append . }}
+    {{ $seen = merge $seen (dict .RelPermalink true) }}
+  {{ end }}
+{{ end }}
+{{ if lt (len $picked) $limit }}
+  {{ range $posts }}
+    {{ if lt (len $picked) $limit }}
+      {{ if not (index $seen .RelPermalink) }}
+        {{ $picked = $picked | append . }}
+        {{ $seen = merge $seen (dict .RelPermalink true) }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ with $picked }}
+<section class="homepage-section homepage-section--selected" aria-labelledby="home-selected-essays">
+  <header class="homepage-section__head">
+    <h2 id="home-selected-essays" class="homepage-section__title">{{ i18n "home.selected_essays" | default "精选随笔" }}</h2>
+    <span class="homepage-section__meta">{{ len . }} essays</span>
+  </header>
+  <ul class="homepage-index-list">
+    {{ range . }}
+      <li class="homepage-index-item">
+        <time class="homepage-index-item__date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+        <div class="homepage-index-item__title">
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          {{ with .Params.summary }}
+            <p class="homepage-index-item__excerpt">{{ . | plainify | truncate 90 }}</p>
+          {{ else }}
+            {{ with .Summary }}
+              <p class="homepage-index-item__excerpt">{{ . | plainify | truncate 90 }}</p>
+            {{ end }}
+          {{ end }}
+        </div>
+      </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}
