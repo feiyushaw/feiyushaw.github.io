@@ -3,14 +3,14 @@
 {{ $pageJs := "" }}
 {{ if .IsHome }}
   {{ $pageCss = "css/pages/home.css" }}
-{{ else if and (eq .Type "posts") .IsPage }}
-  {{ $pageCss = "css/pages/article.css" }}
 {{ else if eq .Layout "memos" }}
   {{ $pageCss = "css/pages/memos.css" }}
   {{ $pageJs = "js/pages/memos.js" }}
 {{ else if eq .Layout "gallery" }}
   {{ $pageCss = "css/pages/gallery.css" }}
   {{ $pageJs = "js/pages/gallery.js" }}
+{{ else if .IsPage }}
+  {{ $pageCss = "css/pages/article.css" }}
 {{ end }}
 {{ with $pageCss }}
   {{ with resources.Get . }}

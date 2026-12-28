@@ -152,6 +152,7 @@
   border-color: var(--photo-accent);
   color: var(--photo-paper);
   font-weight: 500;
+  text-decoration: none;
 }
 
 .gallery-count {
@@ -194,6 +195,7 @@
 .gallery-view-btn.active {
   background-color: var(--photo-accent);
   color: var(--photo-paper);
+  text-decoration: none;
 }
 
 /* ================= 摄影作品容器 (Feed 大图流模式) ================= */

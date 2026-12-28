@@ -3,6 +3,10 @@ title: "关于"
 date: 2024-11-18T10:00:00Z
 draft: false
 summary: "关于我和这个博客"
+showDate: false
+showWordCount: false
+showReadingTime: false
+showTableOfContents: false
 ---
 
 ## 关于我

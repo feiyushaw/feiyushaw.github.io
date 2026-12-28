@@ -42,8 +42,8 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--ink-1);
   font-family: var(--font-display), var(--font-serif-zh);
   font-weight: 600;
-  text-wrap: balance;
-  letter-spacing: -0.018em;
+  text-wrap: normal;
+  letter-spacing: -0.015em;
 }
 
 :focus-visible {
