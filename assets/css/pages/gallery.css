@@ -1,38 +1,25 @@
 /* ==============================================================================
-   EXIF Photography Gallery Design System (With Password Vault & Auto EXIF Upload)
+   EXIF 摄影画廊页面专属样式（松烟绿语义 Token）
    ============================================================================== */
 
 :root {
-  --photo-paper: var(--editorial-paper, #faf8f5);
-  --photo-surface: var(--editorial-surface, #ffffff);
-  --photo-ink: var(--editorial-ink, #2c2a29);
-  --photo-muted: var(--editorial-muted, #6e6a66);
-  --photo-faint: var(--editorial-faint, #9e9a95);
-  --photo-accent: var(--editorial-accent, #b57c78);
-  --photo-accent-soft: var(--editorial-accent-soft, rgba(181, 124, 120, 0.16));
-  --photo-line: var(--editorial-line, #ebe6df);
-  --photo-hud-bg: rgba(255, 255, 255, 0.88);
-  --photo-pill-bg: rgba(44, 42, 41, 0.045);
-}
-
-.dark {
-  --photo-paper: var(--editorial-paper, #1e1d1b);
-  --photo-surface: var(--editorial-surface, #262522);
-  --photo-ink: var(--editorial-ink, #ebe7e0);
-  --photo-muted: var(--editorial-muted, #a6a29a);
-  --photo-faint: var(--editorial-faint, #78746d);
-  --photo-accent: var(--editorial-accent, #d4a574);
-  --photo-accent-soft: var(--editorial-accent-soft, rgba(212, 165, 116, 0.2));
-  --photo-line: var(--editorial-line, #383632);
-  --photo-hud-bg: rgba(30, 29, 27, 0.88);
-  --photo-pill-bg: rgba(255, 255, 255, 0.07);
+  --photo-paper: var(--surface-page);
+  --photo-surface: var(--surface-raised);
+  --photo-ink: var(--ink-1);
+  --photo-muted: var(--ink-2);
+  --photo-faint: var(--ink-3);
+  --photo-accent: var(--accent);
+  --photo-accent-soft: color-mix(in srgb, var(--accent) 22%, transparent);
+  --photo-line: var(--border);
+  --photo-hud-bg: color-mix(in srgb, var(--surface-raised) 88%, transparent);
+  --photo-pill-bg: color-mix(in srgb, var(--ink-1) 6%, transparent);
 }
 
 .gallery-container {
   width: min(100%, 880px);
   margin-inline: auto;
   padding: 2.8rem 1rem 5rem;
-  font-family: 'Commissioner', 'FangZhengShuSong', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-text), var(--font-serif-zh);
 }
 
 /* ================= 顶栏 Header 与控制面板 ================= */
@@ -65,9 +52,9 @@
   font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.025em;
-  color: var(--photo-ink) !important;
+  color: var(--photo-ink);
   margin: 0 0 0.45rem;
-  font-family: 'Fraunces', 'HanaMinA', 'FangZhengShuSong', Georgia, serif;
+  font-family: var(--font-display), var(--font-serif-zh);
 }
 
 .gallery-subtitle {
@@ -90,20 +77,15 @@
   gap: 0.4rem;
   padding: 0.5rem 1rem;
   background-color: var(--photo-accent);
-  color: #ffffff !important;
+  color: var(--photo-paper);
   border: none;
   border-radius: 8px;
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(181, 124, 120, 0.25);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--accent) 25%, transparent);
   transition: opacity 0.2s ease, transform 0.15s ease;
   font-family: inherit;
-}
-
-.dark .gallery-btn-publish {
-  color: #1e1d1b !important;
-  box-shadow: 0 2px 8px rgba(212, 165, 116, 0.2);
 }
 
 .gallery-btn-publish:hover {
@@ -168,12 +150,8 @@
 .gallery-album-btn.active {
   background-color: var(--photo-accent);
   border-color: var(--photo-accent);
-  color: #ffffff !important;
+  color: var(--photo-paper);
   font-weight: 500;
-}
-
-.dark .gallery-album-btn.active {
-  color: #1e1d1b !important;
 }
 
 .gallery-count {
@@ -215,11 +193,7 @@
 
 .gallery-view-btn.active {
   background-color: var(--photo-accent);
-  color: #ffffff !important;
-}
-
-.dark .gallery-view-btn.active {
-  color: #1e1d1b !important;
+  color: var(--photo-paper);
 }
 
 /* ================= 摄影作品容器 (Feed 大图流模式) ================= */
@@ -273,10 +247,10 @@
   display: block;
   object-fit: contain;
   max-height: 80vh;
-  margin: 0 auto !important;
-  border-radius: 0 !important;
-  border: none !important;
-  box-shadow: none !important;
+  margin: 0 auto;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
   transition: transform 0.4s ease;
 }
 
@@ -410,8 +384,8 @@
 }
 
 .photo-hud__btn--danger:hover {
-  color: #d9534f;
-  background-color: rgba(217, 83, 79, 0.1);
+  color: var(--seal);
+  background-color: color-mix(in srgb, var(--seal) 12%, transparent);
 }
 
 /* ================= 摄影作品容器 (Grid 网格模式) ================= */
@@ -526,6 +500,7 @@
   justify-content: center;
   width: 100%;
   max-height: 78vh;
+  touch-action: pan-y;
 }
 
 .gallery-modal__image-wrapper img {
@@ -561,7 +536,7 @@
   font-size: 0.95rem;
   font-weight: 600;
   margin: 0;
-  color: #ffffff !important;
+  color: #ffffff;
 }
 
 .modal-hud__counter {
@@ -590,7 +565,7 @@
 
 .modal-hud__geo { color: #d4a574; font-size: 0.78rem; }
 
-/* ================= 智能 EXIF 解析与文件拖拽上传区 ================= */
+/* ================= 智能 EXIF 解析与文件拖拽上传区（仅在线发布开启时渲染） ================= */
 .photo-exif-dropzone {
   position: relative;
   border: 1.5px dashed var(--photo-accent);

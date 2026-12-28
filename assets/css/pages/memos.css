@@ -1,38 +1,25 @@
 /* ==============================================================================
-   微语 / 书摘 / Memos 页面专属样式 (Warm Editorial Notebook & Password Vault UI)
+   微语 / 书摘 / Memos 页面专属样式（松烟绿语义 Token）
    ============================================================================== */
 
 :root {
-  --memo-paper: var(--editorial-paper, #faf8f5);
-  --memo-surface: var(--editorial-surface, #ffffff);
-  --memo-ink: var(--editorial-ink, #2c2a29);
-  --memo-muted: var(--editorial-muted, #6e6a66);
-  --memo-faint: var(--editorial-faint, #9e9a95);
-  --memo-accent: var(--editorial-accent, #b57c78);
-  --memo-accent-soft: var(--editorial-accent-soft, rgba(181, 124, 120, 0.16));
-  --memo-line: var(--editorial-line, #ebe6df);
-  --memo-code: var(--editorial-code, #f4f1ec);
-  --memo-quote-bg: var(--editorial-quote-bg, rgba(181, 124, 120, 0.06));
-}
-
-.dark {
-  --memo-paper: var(--editorial-paper, #1e1d1b);
-  --memo-surface: var(--editorial-surface, #262522);
-  --memo-ink: var(--editorial-ink, #ebe7e0);
-  --memo-muted: var(--editorial-muted, #a6a29a);
-  --memo-faint: var(--editorial-faint, #78746d);
-  --memo-accent: var(--editorial-accent, #d4a574);
-  --memo-accent-soft: var(--editorial-accent-soft, rgba(212, 165, 116, 0.2));
-  --memo-line: var(--editorial-line, #383632);
-  --memo-code: var(--editorial-code, #292724);
-  --memo-quote-bg: var(--editorial-quote-bg, rgba(212, 165, 116, 0.08));
+  --memo-paper: var(--surface-page);
+  --memo-surface: var(--surface-raised);
+  --memo-ink: var(--ink-1);
+  --memo-muted: var(--ink-2);
+  --memo-faint: var(--ink-3);
+  --memo-accent: var(--accent);
+  --memo-accent-soft: color-mix(in srgb, var(--accent) 22%, transparent);
+  --memo-line: var(--border);
+  --memo-code: var(--code-bg);
+  --memo-quote-bg: var(--surface-sunken);
 }
 
 .memos-container {
   width: min(100%, 760px);
   margin-inline: auto;
   padding: 2.2rem 1rem 4.5rem;
-  font-family: 'Commissioner', 'FangZhengShuSong', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-text), var(--font-serif-zh);
 }
 
 /* 页面头部 */
@@ -47,9 +34,9 @@
   font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.025em;
-  color: var(--memo-ink) !important;
+  color: var(--memo-ink);
   margin: 0 0 0.45rem;
-  font-family: 'Fraunces', 'HanaMinA', 'FangZhengShuSong', Georgia, serif;
+  font-family: var(--font-display), var(--font-serif-zh);
 }
 
 .memos-subtitle {
@@ -96,7 +83,7 @@
   object-fit: cover;
   border: 1px solid var(--memo-line);
   background-color: var(--memo-paper);
-  margin: 0 !important;
+  margin: 0;
 }
 
 .memos-profile-card__info {
@@ -184,20 +171,15 @@
   gap: 0.4rem;
   padding: 0.5rem 1rem;
   background-color: var(--memo-accent);
-  color: #ffffff !important;
+  color: var(--memo-paper);
   border: none;
   border-radius: 8px;
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(181, 124, 120, 0.25);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--accent) 25%, transparent);
   transition: opacity 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
   font-family: inherit;
-}
-
-.dark .memos-btn-publish {
-  color: #1e1d1b !important;
-  box-shadow: 0 2px 8px rgba(212, 165, 116, 0.2);
 }
 
 .memos-btn-publish:hover {
@@ -307,12 +289,8 @@
 .memos-tag-btn.active {
   background-color: var(--memo-accent);
   border-color: var(--memo-accent);
-  color: #ffffff !important;
+  color: var(--memo-paper);
   font-weight: 500;
-}
-
-.dark .memos-tag-btn.active {
-  color: #1e1d1b !important;
 }
 
 .memos-tag-count {
@@ -321,7 +299,7 @@
   font-family: ui-monospace, SFMono-Regular, monospace;
 }
 
-/* 微语手账卡片流 (去除冗余左侧头像列，专注阅读呼吸感) */
+/* 微语手账卡片流 */
 .memos-stream {
   display: flex;
   flex-direction: column;
@@ -371,7 +349,7 @@
   background-image: linear-gradient(135deg, var(--memo-quote-bg) 0%, transparent 40%);
 }
 
-/* 卡片头部：清爽时间戳与置顶/设备标记 */
+/* 卡片头部 */
 .memo-card__header {
   display: flex;
   align-items: center;
@@ -462,7 +440,7 @@
   font-family: ui-monospace, SFMono-Regular, monospace;
 }
 
-/* 书摘/引用来源卡片：文学引文风格 */
+/* 书摘/引用来源卡片 */
 .memo-source-card {
   display: flex;
   align-items: center;
@@ -493,7 +471,7 @@
 .memo-source-card__title {
   font-weight: 600;
   color: var(--memo-ink);
-  font-family: 'FangZhengShuSong', 'HanaMinA', 'Fraunces', Georgia, serif;
+  font-family: var(--font-display), var(--font-serif-zh);
 }
 
 .memo-source-card__author {
@@ -542,7 +520,7 @@
 .memo-gallery__img {
   width: 100%;
   height: 100%;
-  margin: 0 !important;
+  margin: 0;
   object-fit: cover;
   cursor: zoom-in;
   transition: transform 0.25s ease;
@@ -584,11 +562,7 @@
 
 .memo-tag:hover {
   background-color: var(--memo-accent);
-  color: #ffffff;
-}
-
-.dark .memo-tag:hover {
-  color: #1e1d1b;
+  color: var(--memo-paper);
 }
 
 .memo-card__actions {
@@ -619,8 +593,8 @@
 }
 
 .memo-action-btn--danger:hover {
-  color: #d9534f;
-  background-color: rgba(217, 83, 79, 0.1);
+  color: var(--seal);
+  background-color: color-mix(in srgb, var(--seal) 12%, transparent);
 }
 
 /* 空状态与无结果提示 */
@@ -638,14 +612,14 @@
   margin-top: 0.8rem;
   padding: 0.45rem 1rem;
   background-color: var(--memo-accent);
-  color: #ffffff;
+  color: var(--memo-paper);
   border: none;
   border-radius: 6px;
   cursor: pointer;
   font-size: 0.85rem;
 }
 
-/* ================= 模态弹窗与密码直发组件 ================= */
+/* ================= 模态弹窗与密码直发组件（仅在线发布开启时渲染） ================= */
 .memos-modal {
   position: fixed;
   inset: 0;
@@ -752,7 +726,6 @@
   line-height: 1.65;
 }
 
-/* 发布弹窗内置密码栏 (一键输密码直发) */
 .memos-quick-auth-bar {
   padding: 0.75rem 0.95rem;
   background-color: var(--memo-quote-bg);
@@ -774,11 +747,7 @@
   align-items: center;
   gap: 0.35rem;
   font-weight: 500;
-  color: #3b8a5a;
-}
-
-.dark .memos-quick-auth__badge {
-  color: #6bc48d;
+  color: var(--accent);
 }
 
 .memos-quick-auth__locked {
@@ -878,7 +847,7 @@
 .memos-btn-primary {
   padding: 0.5rem 1.15rem;
   background-color: var(--memo-accent);
-  color: #ffffff !important;
+  color: var(--memo-paper);
   border: none;
   border-radius: 8px;
   font-size: 0.86rem;
@@ -886,10 +855,6 @@
   cursor: pointer;
   transition: opacity 0.2s ease;
   font-family: inherit;
-}
-
-.dark .memos-btn-primary {
-  color: #1e1d1b !important;
 }
 
 .memos-btn-secondary,
@@ -913,12 +878,12 @@
 }
 
 .memos-btn-danger {
-  color: #d9534f;
-  border-color: rgba(217, 83, 79, 0.35);
+  color: var(--seal);
+  border-color: color-mix(in srgb, var(--seal) 35%, transparent);
 }
 
 .memos-btn-danger:hover {
-  background-color: rgba(217, 83, 79, 0.1);
+  background-color: color-mix(in srgb, var(--seal) 12%, transparent);
 }
 
 /* 图片灯箱与 Toast */

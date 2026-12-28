@@ -1,29 +1,34 @@
-<div class="music-player">
-  <h3 class="text-xl font-bold mb-4">🎵 我的网易云歌单</h3>
-  
-  <!-- require APlayer -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.css">
-  <script src="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.js"></script>
-  <!-- require MetingJS -->
-  <script src="https://cdn.jsdelivr.net/npm/meting@2.0.1/dist/Meting.min.js"></script>
-  
-  <div class="demo">
-    <!-- 使用网易云歌单 - 请替换为你自己的歌单ID -->
-    <meting-js
-      server="netease"
-      type="playlist"
-      id="122497999"
-      fixed="false"
-      autoplay="false"
-      theme="#c09591"
-      loop="all"
-      order="random"
-      preload="auto"
-      volume="0.4"
-      mutex="true"
-      list-folded="false"
-      list-max-height="250px"
-      lrc-type="0">
-    </meting-js>
+{{- $music := site.Data.music | default dict -}}
+{{- $title := $music.title | default "我的网易云歌单" -}}
+{{- $desc := $music.description | default "一些常听的歌与背景音乐。" -}}
+{{- $url := $music.playlist_url | default "https://music.163.com/" -}}
+{{- $label := $music.playlist_label | default "打开歌单" -}}
+{{- $platform := $music.platform | default "NetEase Music" -}}
+<aside class="music-card" aria-label="{{ $title }}">
+  <div class="music-card__icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18V5l12-2v13"></path>
+      <circle cx="6" cy="18" r="3"></circle>
+      <circle cx="18" cy="16" r="3"></circle>
+    </svg>
   </div>
-</div>
+  <div class="music-card__body">
+    <span class="music-card__kicker">{{ $platform }}</span>
+    <h3 class="music-card__title">{{ $title }}</h3>
+    <p class="music-card__desc">{{ $desc }}</p>
+    {{- with $music.tracks }}
+    <ul class="music-card__tracks">
+      {{- range . }}
+      <li class="music-card__track">
+        <span class="music-card__track-title">{{ .title }}</span>
+        {{- with .artist }}<span class="music-card__track-artist">{{ . }}</span>{{ end }}
+      </li>
+      {{- end }}
+    </ul>
+    {{- end }}
+    <a class="music-card__link" href="{{ $url }}" target="_blank" rel="noopener noreferrer">
+      <span>{{ $label }}</span>
+      <span aria-hidden="true">&rarr;</span>
+    </a>
+  </div>
+</aside>

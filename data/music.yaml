@@ -1,0 +1,6 @@
+# 关于页音乐歌单展示元数据（纯展示，不依赖第三方流接口）
+title: "我的网易云歌单"
+description: "一些常听的歌与背景音乐，随心情更新。"
+playlist_url: "https://music.163.com/playlist?id=122497999"
+playlist_label: "在网易云音乐打开歌单"
+platform: "NetEase Music"
